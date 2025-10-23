@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Иркутская панк-сцена 80-90-х</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(to right, #1a0a0a, #2d0a0a);
+            padding: 3rem 0;
+            text-align: center;
+            border-bottom: 3px solid #ff073a;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(139,0,0,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #ff073a;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            position: relative;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #cccccc;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: #1a0a0a;
+            border-radius: 8px;
+            border-left: 4px solid #8a2be2;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .content-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: #1a0a0a;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: #ff073a;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #8a2be2;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: #8a2be2;
+            margin: 1.5rem 0 1rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+
+        .quote {
+            background-color: #2a0a0a;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid #ff073a;
+            border-radius: 4px;
+            font-style: italic;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .quote:hover {
+            background-color: #3a0a0a;
+            transform: translateX(5px);
+        }
+
+        .quote::before {
+            content: """;
+            font-size: 3rem;
+            color: #ff073a;
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            opacity: 0.3;
+        }
+
+        .band-info {
+            background-color: #2a0a0a;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            border: 1px solid #8a2be2;
+        }
+
+        .band-info h4 {
+            color: #ff073a;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .band-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .member {
+            background-color: #1a0a0a;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 3px solid #ff073a;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .image-card {
+            background-color: #1a0a0a;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-placeholder {
+            height: 200px;
+            background: linear-gradient(45deg, #2a0a0a, #1a0a0a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8a2be2;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .image-caption {
+            padding: 1rem;
+            border-top: 1px solid #8a2be2;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #ff073a;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -2.5rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #8a2be2;
+            border: 2px solid #ff073a;
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: #ff073a;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #1a0a0a;
+            margin-top: 3rem;
+            border-top: 1px solid #8a2be2;
+            color: #777;
+        }
+
+        .highlight {
+            color: #ff073a;
+            font-weight: bold;
+        }
+
+        .punk-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .punk-name {
+            background-color: #2a0a0a;
+            padding: 0.8rem;
+            border-radius: 4px;
+            border-left: 3px solid #8a2be2;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .punk-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Иркутская панк-сцена 80-90-х</h1>
+        <p class="subtitle">История становления альтернативной культуры в Восточной Сибири</p>
+    </header>
+
+    <div class="container">
+        <div class="intro">
+            <p>В Усолье представители этого направления молодежной субкультуры впервые заявили о себе также в конце 80-х. Нигилистически настроенные ребята и девчата, в вызывающей (с точки зрения обывателей) одежде и с нарочито неряшливыми прическами. Чему в немалой степени способствовало обилие рок-групп (в том числе и в Усолье) игравших и в стиле панк-рока.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Известные усольские панки</h2>
+            <p>Следует назвать наиболее известных усольских панков периода конца 80-х, десятилетие 90-х и начала 2000-х:</p>
+            
+            <div class="punk-list">
+                <div class="punk-name">Мажар</div>
+                <div class="punk-name">Верхотя</div>
+                <div class="punk-name">Верхотура</div>
+                <div class="punk-name">Аленка-Сюкси</div>
+                <div class="punk-name">Жанна</div>
+                <div class="punk-name">Бегемот</div>
+                <div class="punk-name">Алекс</div>
+            </div>
+            
+            <p>и других, связанных панк-интересами с многочисленными "пункарами" из Иркутска, Ангарска, Усть-Илимска и т.д. Тем более, что некоторые из них являлись участниками музыкальных коллективов, сочиняли стихи и музыку, занимались живописью.</p>
+            
+            <div class="quote">
+                До сих пор у меня хранится рисунок-шарж, который нарисовал Леха Мажар к моему дню рождения, он же разукрасил татуировками многих желающих из рок-тусовки.
+            </div>
+            
+            <p>И следует отметить, что усольские панк-группы довольно удачно и заметно засветились на различных рок-сейшенах и фестивалях (преимущественно в Иркутске и Ангарске). В памяти сохранились названия местных панк-команд:</p>
+            
+            <div class="punk-list">
+                <div class="punk-name">"Матрешки"</div>
+                <div class="punk-name">"Бай-Бак"</div>
+                <div class="punk-name">"Бомбоубежище"</div>
+                <div class="punk-name">"Железно-Бетонные-Идиоты" (Ж.Б.И)</div>
+            </div>
+            
+            <p>репетировавших где придется, так как в усольских культурных учреждения неформалов, понятное дело, не жаловали. Что там говорить, позитивное было времечко.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Диалог с панком</h2>
+            <div class="quote">
+                –«Вот у вас такой прикид когда вы собираетесь или вы постоянно так ходите?»<br>
+                –«В первую очередь да, но во вторую нет. Потому, что главное это состояние то головы – то что в мозгах! А тряпки то их и снять можно!»
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Группы иркутской панк-сцены</h2>
+            
+            <div class="band-info">
+                <h4>«Зингая!»</h4>
+                <p>Группа, которая входила в состав восточно-сибирской панк-сцены Иркутска конца 90-х — начала нулевых. Лидер коллектива — Горыныч, он записывал и выпускал альбомы местных команд, организовывал концерты.</p>
+                
+                <h5>Состав группы «Зингая!»:</h5>
+                <div class="band-members">
+                    <div class="member">
+                        <span class="highlight">Горыныч</span> — рев, вопли
+                    </div>
+                    <div class="member">
+                        <span class="highlight">Гарри</span> — гитарные импровизации
+                    </div>
+                    <div class="member">
+                        <span class="highlight">Евменюков Денис</span> — басовые партии
+                    </div>
+                    <div class="member">
+                        <span class="highlight">Бочкарёв Евгений</span> — ударные инструменты
+                    </div>
+                </div>
+                
+                <p>Группа выпустила сборники «Восточно-сибирский панк — 1» (1998) и «Восточно-сибирский панк — 2» (1999).</p>
+            </div>
+            
+            <div class="band-info">
+                <h4>«Лучевая болезнь»</h4>
+                <p>Иркутская панк-рок-группа, существовавшая в начале 1990-х годов. Ориентировалась на бодрое западное звучание.</p>
+                
+                <h5>Состав группы (1991–1992):</h5>
+                <div class="band-members">
+                    <div class="member">
+                        <span class="highlight">Владимир «Вальдемар» Сторожко</span> — бас
+                    </div>
+                    <div class="member">
+                        <span class="highlight">Олег «Лысый» Компанц</span> — барабаны
+                    </div>
+                    <div class="member">
+                        <span class="highlight">Дмитрий Липов</span> — гитара, вокал
+                    </div>
+                </div>
+                
+                <p>Группа получила второе рождение в 2010 году.</p>
+                <p>Некоторые альбомы и компиляции группы: «Лучевая болезнь — Демо» (2012), «Лучевая болезнь — Разное» (1992), VA — Восточно-сибирский панк — 1 (1998).</p>
+            </div>
+            
+            <div class="quote">
+                „Панк — это отношение. Дело именно в нем, в отношении к чему бы то ни было.“
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Воспоминания Александра Горского</h2>
+            
+            <div class="quote">
+                Во время перерыва совершенно внезапно заиграл забойный музон. Я такого раньше не слышал. Это был какой-то тяжелый рок, как я позже узнал. Под него на сцену выскочили мальчишки чуть старше нас и давай адски отжигать, кататься по полу, играть на воображаемых гитарах. Я стоял и смотрел на это всё, выпучив шары. Тяжелый ритм и экспрессивное поведение местных металлистов меня поразило.
+            </div>
+            
+            <p><span class="highlight">Александр Горский</span>, панк-краевед</p>
+            
+            <p>После этого Горский посмотрел несколько снятых во времена перестройки фильмов про субкультуры, узнал про панков, рокеров и брейк-дансеров, вдохновился, после чего решил научиться танцевать брейк. В девятом классе Горский познакомился с новым одноклассником Славой Гавриловым, которого прозвали Байзелем в честь персонажа фильма «Архив смерти», и через нового друга стал «заезжать в тему рока».</p>
+            
+            <div class="quote">
+                — Славка слушал хэви-металл-рок во всех его проявлениях и вообще был очень крутым знатоком тяжелого рока. А я, уже насмотревшись молодежных фильмов, решил, что надо «обнулиться», сменить имидж. Волосы я тогда носил не особо длинные, но и не короткие, поэтому забрил виски, а сзади оставил длину.
+            </div>
+            
+            <p>Это сейчас такая стрижка уже ни о чем не говорит, а тогда это был модный заезд и даже вызов. Так вот, Славка посмотрел на меня такого и решил, что я панк. Стал меня об этом расспрашивать, а я про панк только краем уха слышал.</p>
+            
+            <div class="quote">
+                Когда Байзель узнал, что я не слушаю панк-рок, люблю диско и танцую брейк, он, конечно, адски ржал. Но мы начали общаться, задружились и уже с его помощью я приобщился к тяжелому року.
+            </div>
+            
+            <p><span class="highlight">Александр Горский</span>, панк-краевед</p>
+            
+            <p>Еще в нашей компании был Женя Степкин с позывным Степыч. Он с детства был меломаном, а позже он стал вокалистом первой иркутской панк-группы «Лучевая болезнь». Мы все между собой обменивались музыкой и делились новинками. В те времена ведь можно было двумя путями записи добывать: либо идти в звукозаписывающую студию, которые появились в Иркутске на волне перестройки, но там было не так много рок-музыки, либо искать в столичных городах.</p>
+            
+            <p>Мы ездили много: почти каждое лето катались через Москву и Ленинград то к родне, то к институтским подругам моей матери в другие города и республики. В Эстонии я впервые живьем увидел панков, когда мы ехали в электричке в Нарву. Я на них смотрел с интересом, но смелости познакомиться так и не набрался. Один, помню, был с ирокезом, а у другого была стрижка типа «помойка». На них были куртки с нашивками и булавками, еще какая-то атрибутика.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Культовые места иркутской тусовки</h2>
+            
+            <div class="quote">
+                — Сейчас, конечно, уже трудно представить, что ты можешь выхватить за бритые виски или яркую одежду… А скажи, какие культовые места были в Иркутске у неформальной молодежи?
+            </div>
+            
+            <div class="quote">
+                — Мне не нравится слово «неформал», потому что оно запущено в советское время. Считаю, что оно появилось, когда в 1988 или 1989-м сделали неформальный выпуск юмористического журнала «Крокодил». На нём большими буквами было написано «неформальный», при этом «ф» была зачеркнута и подставлена «н». Ну да, мы такими и были.
+            </div>
+            
+            <p>Слово «неформал» приклеилось, его стали употреблять в газетах по отношению ко всем молодым людям, которые не шли в ногу с советской действительностью. А мне в принципе не нравилось это деление — формальный/неформальный. Что за бред?</p>
+            
+            <div class="quote">
+                Позже, путешествуя по Германии, я услышал определение «альтернативная молодежь», то есть другая, не такая, как вся серая масса. Это тоже, конечно, фактор разделения. Но с другой стороны, мы и правда выделялись. Потому что в Советском Союзе хоть и было много хорошего в социальном плане, но была эта уравниловка: длинных укорачивали, коротких вытягивали.
+            </div>
+            
+            <p>©Горыныч</p>
+            
+            <div class="quote">
+                «Ниве» можно было встретить либо своих знакомых, чтобы обменяться последними новостями, либо познакомиться с кем-то, кто близок тебе по духу.
+            </div>
+            
+            <div class="quote">
+                — Я так понимаю, что в панк-тусовку ты именно там и влился?
+            </div>
+            
+            <div class="quote">
+                — Как-то в очередной раз мы пришли сюда за кофе. Помню, в очереди с нами тогда стоял один из первых иркутских панков, Антон Князев с позывным Князь.
+            </div>
+            
+            <div class="quote">
+                — Ха, это, получается, у нас в Иркутске свой Князь есть?
+            </div>
+            
+            <div class="quote">
+                — Да, причем он стал Князем еще до того, как Князь из «Короля и Шута» стал популярным. Антон — сын известного в Иркутске фотохудожника Александра Князева, он одним из первых в городе стал панковать. Помню, у него была кожаная куртка, какие обычно летчики носили. Среди панков этот шмот пользовался особой популярностью, потому что эти куртки были очень крепкими, почти неубиваемыми. На них можно было сидеть, лежать, можно было укрыться, если спишь где-то не дома, и прочее.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Фотографии эпохи</h2>
+            
+            <div class="image-gallery">
+                <div class="image-card">
+                    <div class="image-placeholder">
+                        Егор Летов в Усолье-Сибирском, 1993
+                    </div>
+                    <div class="image-caption">
+                        Егор Летов посещал Усолье сибирское
+                    </div>
+                </div>
+                
+                <div class="image-card">
+                    <div class="image-placeholder">
+                        Панки с ирокезами в Иркутске, 1991
+                    </div>
+                    <div class="image-caption">
+                        Один из первых ирокезов в Иркутске
+                    </div>
+                </div>
+                
+                <div class="image-card">
+                    <div class="image-placeholder">
+                        Концерт "Зингая!" в клубе "Нива", 1998
+                    </div>
+                    <div class="image-caption">
+                        Легендарный концерт в культовом месте
+                    </div>
+                </div>
+                
+                <div class="image-card">
+                    <div class="image-placeholder">
+                        Панк-фестиваль в Ангарске, 1995
+                    </div>
+                    <div class="image-caption">
+                        Участники фестиваля из Усолья
+                    </div>
+                </div>
+                
+                <div class="image-card">
+                    <div class="image-placeholder">
+                        Репетиция "Лучевой болезни", 1992
+                    </div>
+                    <div class="image-caption">
+                        Группа в полном составе
+                    </div>
+                </div>
+                
+                <div class="image-card">
+                    <div class="image-placeholder">
+                        Усольские панки на набережной, 1990
+                    </div>
+                    <div class="image-caption">
+                        Классический панковский прикид того времени
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quote">
+                «Панки тушили огонь на сцене своими куртками»
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Хронология событий</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1987-1988</div>
+                    <p>Появление первых панков в Усолье-Сибирском и Иркутске</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1991</div>
+                    <p>Создание группы "Лучевая болезнь"</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1992</div>
+                    <p>Запись первого демо-альбома "Лучевой болезни"</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1995-1996</div>
+                    <p>Расцвет панк-сцены в Восточной Сибири</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1998</div>
+                    <p>Выпуск сборника "Восточно-сибирский панк - 1"</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1999</div>
+                    <p>Выпуск сборника "Восточно-сибирский панк - 2"</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2000-е</div>
+                    <p>Постепенный закат классической панк-сцены</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2010</div>
+                    <p>Возрождение группы "Лучевая болезнь"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2023 Иркутская панк-сцена 80-90-х. Все права защищены.</p>
+        <p>Материалы собраны при участии участников движения и краеведов</p>
+    </footer>
+</body>
+</html>
